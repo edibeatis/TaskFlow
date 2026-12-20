@@ -157,3 +157,19 @@ flowchart TD
     GitHub["GitHub Repository"] --> Actions["GitHub Actions CI"]
     Actions --> Tests["Pytest"]
     Actions --> Build["Docker Image Build"]
+   
+    ## Configuration Files
+
+- `Dockerfile`: Defines how the TaskFlow API Docker image is built.
+- `docker-compose.yml`: Defines and runs the TaskFlow, Prometheus, and Grafana services.
+- `monitoring/prometheus.yml`: Configures Prometheus to collect metrics from the TaskFlow API every 5 seconds.
+- `.github/workflows/ci.yml`: Defines the GitHub Actions workflow that installs dependencies, runs tests, and builds the Docker image.
+- `requirements.txt`: Lists the Python dependencies required by the project.
+
+## Design Decisions
+
+Docker was selected to provide a consistent and portable application environment. GitHub Actions was chosen to automate testing and Docker image building whenever code changes are pushed. Prometheus and Grafana were selected to collect, monitor, and visualize application performance metrics.
+
+## Limitations
+
+TaskFlow currently stores tasks in memory. Therefore, task data is reset when the application restarts. Persistent database storage can be added in a future version.
