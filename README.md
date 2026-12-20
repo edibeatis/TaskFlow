@@ -1,0 +1,143 @@
+
+# TaskFlow – To-Do List REST API
+
+TaskFlow is a simple RESTful To-Do List API built with Python and FastAPI. The project demonstrates containerization, automated testing, CI/CD integration, and application monitoring.
+
+## Features
+
+- Create new tasks.
+- Retrieve all tasks.
+- Health check endpoint.
+- HTTP request monitoring with Prometheus metrics.
+- Docker containerization.
+- Automated testing with GitHub Actions.
+- Monitoring dashboard with Grafana.
+
+## Technologies Used
+
+- Python
+- FastAPI
+- Pytest
+- Docker
+- Docker Compose
+- GitHub Actions
+- Prometheus
+- Grafana
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health` | Checks application health |
+| GET | `/tasks` | Retrieves all tasks |
+| POST | `/tasks` | Creates a new task |
+| GET | `/metrics` | Exposes Prometheus metrics |
+
+### Create a Task
+
+Example request:
+
+```json
+{
+  "title": "Complete TaskFlow project"
+}
+```
+
+Example response:
+
+```json
+{
+  "id": 1,
+  "title": "Complete TaskFlow project",
+  "completed": false
+}
+```
+
+## Installation and Usage
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/edibeatis/TaskFlow.git
+cd TaskFlow
+```
+
+### 2. Build and run with Docker Compose
+
+```bash
+docker compose up -d --build
+```
+
+### 3. Access the services
+
+- API: http://localhost:8000
+- API Documentation: http://localhost:8000/docs
+- Prometheus: http://localhost:9090
+- Grafana: http://localhost:3000
+
+## Monitoring
+
+Prometheus collects application metrics from the `/metrics` endpoint.
+
+Grafana visualizes the collected metrics through a monitoring dashboard.
+
+The dashboard includes:
+
+- Total HTTP Requests
+- Average Response Time
+
+## Automated Testing and CI/CD
+
+GitHub Actions automatically runs the CI pipeline when code is pushed to the main branch or a pull request is created.
+
+The pipeline includes:
+
+1. Repository checkout.
+2. Python environment setup.
+3. Dependency installation.
+4. Automated tests with Pytest.
+5. Docker image build.
+
+## Running Tests Locally
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run tests:
+
+```bash
+python -m pytest -v
+```
+
+## Project Structure
+
+```text
+TaskFlow/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── app/
+│   ├── __init__.py
+│   └── main.py
+├── monitoring/
+│   └── prometheus.yml
+├── tests/
+│   └── test_main.py
+├── .dockerignore
+├── .gitignore
+├── Dockerfile
+├── docker-compose.yml
+├── requirements.txt
+└── README.md
+```
+
+## Limitations
+
+Task data is currently stored in memory. Therefore, tasks are reset when the application restarts. A persistent database can be integrated in a future version.
+
+## Author
+
+Developed as an academic term project.
