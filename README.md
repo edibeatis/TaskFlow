@@ -141,3 +141,19 @@ Task data is currently stored in memory. Therefore, tasks are reset when the app
 ## Author
 
 Developed as an academic term project.
+## Architecture
+
+```mermaid
+flowchart TD
+    Client["User / Client"] -->|"HTTP requests"| API["FastAPI TaskFlow API"]
+    API --> Health["GET /health"]
+    API --> Tasks["GET /tasks, POST /tasks"]
+    API --> Metrics["GET /metrics"]
+    Prometheus["Prometheus"] -->|"scrapes metrics"| Metrics
+    Grafana["Grafana Dashboard"] -->|"queries metrics"| Prometheus
+    Compose["Docker Compose"] -.-> API
+    Compose -.-> Prometheus
+    Compose -.-> Grafana
+    GitHub["GitHub Repository"] --> Actions["GitHub Actions CI"]
+    Actions --> Tests["Pytest"]
+    Actions --> Build["Docker Image Build"]
